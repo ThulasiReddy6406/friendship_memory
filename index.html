@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry, Duccar… | A Letter to My Best Friend</title>
+    <meta name="description" content="A heartfelt apology to Duccar, my best friend. I'm sorry, and I miss you.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Quicksand:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Hearts & Sparkles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Background Music: Agar Tum Saath Ho - Arijit Singh & Alka Yagnik -->
+    <audio id="bg-music" loop preload="auto" crossorigin="anonymous">
+        <source src="https://aac.saavncdn.com/994/2e6b47719cea3e7c9f971a3f1ddc9b0a_160.mp4" type="audio/mp4">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button id="music-toggle" class="music-btn" aria-label="Toggle music">
+        <svg id="music-icon-on" class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <svg id="music-icon-off" class="music-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+            <line x1="1" y1="1" x2="23" y2="23" stroke-width="2"/>
+        </svg>
+    </button>
+
+    <!-- ===================== LANDING SECTION ===================== -->
+    <section id="landing" class="section landing">
+        <div class="landing-bg-gradient"></div>
+        <div class="landing-content">
+            <div class="teardrops">
+                <span class="teardrop" style="--delay: 0s; --left: 30%"></span>
+                <span class="teardrop" style="--delay: 1.5s; --left: 50%"></span>
+                <span class="teardrop" style="--delay: 3s; --left: 70%"></span>
+            </div>
+            <h1 class="landing-title" id="landing-title">I'm Sorry, Duccar…</h1>
+            <p class="landing-subtitle" id="landing-subtitle">I never meant to hurt you, my beautiful friend.</p>
+            <div class="scroll-indicator" id="scroll-indicator">
+                <span class="scroll-text">scroll down</span>
+                <div class="scroll-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 5v14M5 12l7 7 7-7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MEMORY SECTION ===================== -->
+    <section id="memories" class="section memories">
+        <div class="section-inner">
+            <h2 class="section-title fade-in" id="memories-title">Our Memories</h2>
+            <p class="section-subtitle fade-in" id="memories-subtitle">The moments I hold closest to my heart</p>
+            
+            <div class="memory-gallery" id="memory-gallery">
+                <div class="memory-card fade-in" style="--delay: 0.1s">
+                    <div class="memory-emoji">🌅</div>
+                    <p class="memory-caption">That sunset we'll never forget</p>
+                </div>
+                <div class="memory-card fade-in" style="--delay: 0.2s">
+                    <div class="memory-emoji">☕</div>
+                    <p class="memory-caption">Coffee talks that lasted for hours</p>
+                </div>
+                <div class="memory-card fade-in" style="--delay: 0.3s">
+                    <div class="memory-emoji">🍂</div>
+                    <p class="memory-caption">Walking through life, side by side</p>
+                </div>
+                <div class="memory-card fade-in" style="--delay: 0.4s">
+                    <div class="memory-emoji">🤗</div>
+                    <p class="memory-caption">The hugs that made everything better</p>
+                </div>
+                <div class="memory-card fade-in" style="--delay: 0.5s">
+                    <div class="memory-emoji">✨</div>
+                    <p class="memory-caption">Counting stars, sharing dreams</p>
+                </div>
+                <div class="memory-card fade-in" style="--delay: 0.6s">
+                    <div class="memory-emoji">😂</div>
+                    <p class="memory-caption">Being our goofiest selves</p>
+                </div>
+            </div>
+
+            <p class="memory-footer fade-in" id="memory-footer">
+                "These moments mean everything to me…<br>and I don't want to lose them."
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================== MESSAGE SECTION ===================== -->
+    <section id="message" class="section message">
+        <div class="section-inner">
+            <div class="letter-container fade-in" id="letter-container">
+                <div class="letter-decoration top-left"></div>
+                <div class="letter-decoration top-right"></div>
+                <div class="letter-header">
+                    <span class="letter-to">To my dearest Duccar,</span>
+                </div>
+                <div class="letter-body">
+                    <p>Duccar, you are not just my best friend, you are my <em>safe place</em>.</p>
+                    <p>You are the most beautiful person I know — not just on the outside, but in the way you care, the way you laugh, the way you make everyone around you feel loved.</p>
+                    <p>I made a mistake, and I hurt you.</p>
+                    <p>I regret it more than anything.</p>
+                    <p>I miss you, Duccar. I just want things to be okay again.</p>
+                    <p>Every day without you feels incomplete. You're the person who understands me without words, the one who sees through every wall I build.</p>
+                    <p>I know I can't undo what happened, but I promise you — I will spend every day making sure you never feel that pain from me again.</p>
+                </div>
+                <div class="letter-footer">
+                    <span class="letter-sign">With all my heart,</span>
+                    <span class="letter-name">Your best friend</span>
+                </div>
+                <div class="letter-decoration bottom-left"></div>
+                <div class="letter-decoration bottom-right"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TYPING SECTION ===================== -->
+    <section id="typing" class="section typing-section">
+        <div class="section-inner">
+            <div class="typing-wrapper">
+                <span class="typing-text" id="typing-text"></span>
+                <span class="typing-cursor">|</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FINAL SECTION ===================== -->
+    <section id="final" class="section final">
+        <div class="section-inner">
+            <div class="final-content fade-in">
+                <div class="final-hearts">
+                    <span class="floating-heart" style="--delay: 0s; --x: -20px">♥</span>
+                    <span class="floating-heart" style="--delay: 0.5s; --x: 30px">♥</span>
+                    <span class="floating-heart" style="--delay: 1s; --x: -10px">♥</span>
+                    <span class="floating-heart" style="--delay: 1.5s; --x: 25px">♥</span>
+                    <span class="floating-heart" style="--delay: 2s; --x: -30px">♥</span>
+                </div>
+                <p class="final-text" id="final-text">I don't want to imagine my life without you in it, Duccar.</p>
+                <button class="cta-button" id="cta-button">
+                    <span class="cta-glow"></span>
+                    <span class="cta-text">Can we start again?</span>
+                </button>
+                <p class="final-footer" id="final-footer">Because you mean the world to me, Duccar. 💛</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Response Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content" id="modal-content">
+            <div class="modal-hearts">♥ ♥ ♥</div>
+            <h2 class="modal-title">Thank you, Duccar…</h2>
+            <p class="modal-text">That means everything to me.<br>I promise to be the friend you deserve. 💕</p>
+            <p class="modal-emoji">🤗💕</p>
+            <button class="modal-close" id="modal-close">♥</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
