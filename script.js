@@ -3,12 +3,42 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initIntro();
     initScrollAnimations();
     initTypingAnimation();
     initModal();
     initMusicToggle();
     initParticles();
 });
+
+/* ============================================
+   INTRO OVERLAY — click to enter & start music
+   ============================================ */
+function initIntro() {
+    const overlay = document.getElementById('intro-overlay');
+    const btn = document.getElementById('intro-btn');
+    const audio = document.getElementById('bg-music');
+
+    const START_TIME = 75;
+
+    const enterSite = () => {
+        // Start music from "Pal pal se"
+        audio.currentTime = START_TIME;
+        audio.volume = 0.35;
+        audio.play().catch(() => {});
+
+        // Fade out overlay
+        overlay.classList.add('hidden');
+
+        // Remove overlay from DOM after animation
+        setTimeout(() => {
+            overlay.remove();
+        }, 1200);
+    };
+
+    btn.addEventListener('click', enterSite);
+    overlay.addEventListener('click', enterSite);
+}
 
 /* ============================================
    SCROLL-BASED FADE-IN ANIMATIONS
@@ -95,55 +125,28 @@ function initMusicToggle() {
     const btn = document.getElementById('music-toggle');
     const iconOn = document.getElementById('music-icon-on');
     const iconOff = document.getElementById('music-icon-off');
-    let isPlaying = false;
 
-    // Start from "Pal pal se" section (~75 seconds in)
     const START_TIME = 75;
-    audio.volume = 0.35;
-    audio.currentTime = START_TIME;
 
     // When song loops, restart from the same point
     audio.addEventListener('timeupdate', () => {
-        if (audio.currentTime < START_TIME && isPlaying) {
+        if (audio.currentTime < START_TIME && !audio.paused) {
             audio.currentTime = START_TIME;
         }
     });
 
-    function playMusic() {
-        audio.currentTime = audio.currentTime < START_TIME ? START_TIME : audio.currentTime;
-        audio.play().then(() => {
-            isPlaying = true;
+    btn.addEventListener('click', () => {
+        if (!audio.paused) {
+            audio.pause();
+            iconOn.classList.add('hidden');
+            iconOff.classList.remove('hidden');
+        } else {
+            audio.currentTime = audio.currentTime < START_TIME ? START_TIME : audio.currentTime;
+            audio.play().catch(() => {});
             iconOn.classList.remove('hidden');
             iconOff.classList.add('hidden');
-        }).catch(() => {});
-    }
-
-    function pauseMusic() {
-        audio.pause();
-        isPlaying = false;
-        iconOn.classList.add('hidden');
-        iconOff.classList.remove('hidden');
-    }
-
-    btn.addEventListener('click', () => {
-        if (isPlaying) {
-            pauseMusic();
-        } else {
-            playMusic();
         }
     });
-
-    // Play on first scroll
-    const autoPlay = () => {
-        if (!isPlaying) {
-            playMusic();
-        }
-        document.removeEventListener('scroll', autoPlay);
-        window.removeEventListener('scroll', autoPlay);
-    };
-
-    document.addEventListener('scroll', autoPlay);
-    window.addEventListener('scroll', autoPlay);
 }
 
 /* ============================================
